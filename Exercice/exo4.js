@@ -1,0 +1,26 @@
+const rl=require('../helper/base')
+
+const cent = 100;
+const m = 12;
+
+rl.question("Entrer le montant du pret : ", (rps) => {
+    let montant = Number(rps);
+
+    rl.question("Entrer le taux d'interet annuel : ", (rps) => {
+        let taux = Number(rps);
+
+        rl.question("Entrer la duree du pret en annees : ", (rps) => {
+            let duree = Number(rps);
+
+            let interets = (montant * taux * duree) / cent;
+            let tot = montant + interets;
+            let men = tot / (duree * m);
+
+            console.log("Le montant total des interets simples :", interets);
+            console.log("Montant total a rembourser :", tot);
+            console.log("Montant de la mensualite :", men);
+
+            rl.close();
+        });
+    });
+});
